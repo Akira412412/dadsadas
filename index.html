@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pai, solta verba pra mim</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 40px;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            width: 170px;
+            height: 70px;
+            border: none;
+            border-radius: 15px;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .sim {
+            background: #22c55e;
+        }
+
+        .nao {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="titulo">pai, solta verba pra mim 🥺</h1>
+
+    <div class="botoes">
+        <button class="sim" onclick="aceitou()">Sim</button>
+        <button class="nao" onclick="desaparecer()">Não</button>
+    </div>
+</div>
+
+<script>
+function desaparecer() {
+    document.querySelector(".nao").style.display = "none";
+}
+
+function aceitou() {
+
+    document.getElementById("titulo").innerHTML =
+        "Muito obrigado, pai! ❤️";
+
+    document.querySelector(".botoes").style.display = "none";
+
+    const duration = 5000;
+    const animationEnd = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 80,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 80,
+            origin: { x: 1 }
+        });
+
+        confetti({
+            particleCount: 15,
+            spread: 360,
+            startVelocity: 30,
+            ticks: 100,
+            origin: {
+                x: Math.random(),
+                y: Math.random() - 0.2
+            }
+        });
+
+        if (Date.now() < animationEnd) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+
+    confetti({
+        particleCount: 300,
+        spread: 180,
+        origin: { y: 0.6 }
+    });
+}
+</script>
+
+</body>
+</html>
